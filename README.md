@@ -1,6 +1,6 @@
 # Alissar Alkhous · Portfolio
 
-Personal portfolio built with **React + TypeScript + Vite**, styled with **Tailwind CSS**, animated with **Framer Motion** and smooth-scrolled with **Lenis**.
+Live at **https://alissar99kh.github.io**. Personal portfolio built with **React + TypeScript + Vite**, styled with **Tailwind CSS**, animated with **Framer Motion** and smooth-scrolled with **Lenis**.
 
 ## Run it locally
 
