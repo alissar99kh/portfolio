@@ -131,7 +131,6 @@ alissar.on('problem', async (issue) => {
 
 const issues = [
   'slow SQL queries',
-  '13 clients, one HR system',
   'manual PDF data entry',
   'AI misreading intents',
 ];
@@ -142,5 +141,5 @@ for (const issue of issues) {
 }
 console.log('Next problem? → alissaralkhous@gmail.com');`;
 
-export const programIssues = ['slow SQL queries', '13 clients, one HR system', 'manual PDF data entry', 'AI misreading intents'];
+export const programIssues = ['slow SQL queries', 'manual PDF data entry', 'AI misreading intents'];
 export const programSteps = ['trace it', 'test it', 'fix it', 'ship it'];
