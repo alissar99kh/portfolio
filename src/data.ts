@@ -129,7 +129,12 @@ alissar.on('problem', async (issue) => {
   alissar.emit('solved', issue);
 });
 
-const issues = ['slow SQL query', 'old passwords', 'confused AI bot'];
+const issues = [
+  'high-severity audit finding',
+  'unsafe file uploads',
+  'slow SQL queries',
+  'AI misreading intents',
+];
 for (const issue of issues) {
   alissar.emit('problem', issue);
   await once(alissar, 'solved');
@@ -137,5 +142,5 @@ for (const issue of issues) {
 }
 console.log('Next problem? → alissaralkhous@gmail.com');`;
 
-export const programIssues = ['slow SQL query', 'old passwords', 'confused AI bot'];
+export const programIssues = ['high-severity audit finding', 'unsafe file uploads', 'slow SQL queries', 'AI misreading intents'];
 export const programSteps = ['trace it', 'test it', 'fix it', 'ship it'];
