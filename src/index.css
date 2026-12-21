@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --color-plum: #2d1533;
+  --color-plum-deep: #1b0c20;
+  --color-blush: #fff7f4;
+  --color-petal: #fbe6e8;
+  --color-rose: #c93c6e;
+  --color-rose-soft: #f3b6c7;
+  --color-rose-bright: #ff7ea8;
+  --color-teal: #11898a;
+  --color-mint: #7ee2a8;
+  --color-gold: #f3c27a;
+  --color-ink: #2b1630;
+  --color-mute: #6e5670;
+  --color-line: #ecd3d9;
+}
+
+:root {
+  --rose: #c93c6e;
+  --rose2: #f3b6c7;
+  --teal: #11898a;
+  --ink: #2b1630;
+  --mute: #6e5670;
+  --line: #ecd3d9;
+  --card: #ffffff;
+  --bg: #fff7f4;
+}
+
+* { min-width: 0; }
+html { scroll-padding-top: 72px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+/* hero stage */
+.stage-bg {
+  background:
+    radial-gradient(ellipse 32% 52% at 70% 60%, rgb(255 126 168 / .55), rgb(201 60 110 / .18) 55%, transparent 75%),
+    radial-gradient(circle at 90% 8%, rgb(95 214 207 / .16), transparent 30%),
+    #2d1533;
+}
+.stage-dots::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+}
+@media (max-width: 860px) {
+  .stage-bg { background: radial-gradient(ellipse 70% 26% at 50% 55%, rgb(255 126 168 / .45), transparent 75%), #2d1533; }
+}
+
+/* skills graph */
+.graph-edge { stroke: var(--rose2); stroke-width: 2; fill: none; }
+.graph-edge.cross { stroke-dasharray: 4 6; stroke: var(--line); }
+.graph-pulse { fill: var(--rose); }
+.graph-pulse.alt { fill: var(--teal); }
+
+/* code colours */
+.tk-k { color: #ff8fb4; } .tk-s { color: #7ee2a8; } .tk-c { color: #9b7ea3; font-style: italic; }
+.tk-f { color: #f3c27a; } .tk-n { color: #c9a7ff; } .tk-v { color: #8fd3ff; }
+.code-line { display: block; padding: 0 14px 0 calc(3.2ch + 17px); text-indent: calc(-3.2ch - 14px); border-left: 3px solid transparent; transition: background .25s, border-color .25s; white-space: pre-wrap; }
+.code-line > i { display: inline-block; width: 3.2ch; margin-right: 14px; text-align: right; color: #6d5675; font-style: normal; text-indent: 0; }
+.code-line.on { background: rgb(126 226 168 / .13); border-left-color: #7ee2a8; }
+.code-line.on > i { color: #7ee2a8; }
+.cursor { display: inline-block; width: 8px; height: 16px; background: #7ee2a8; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.ping { animation: ping 1.6s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 #7ee2a8; } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+
+/* career tree */
+.trunk { fill: url(#bark); }
+.root { fill: var(--rose); }
+.ground { fill: var(--rose2); opacity: .45; }
+.twig { fill: none; stroke: var(--rose); stroke-width: 3.5; stroke-linecap: round; }
+.leaf { fill: var(--teal); animation: sway 3.6s ease-in-out infinite alternate; }
+.leaf.light { fill: #7ac79a; }
+.bud { fill: var(--rose2); } .bud.deep { fill: var(--rose); }
+.pill rect { fill: var(--card); stroke: var(--rose); stroke-width: 2.5; }
+.pill text { fill: var(--ink); font: 700 13px var(--font-mono); text-anchor: middle; dominant-baseline: central; }
+.pill.now rect { fill: var(--rose); } .pill.now text { fill: #fff; }
+@keyframes sway { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .cursor, .ping { animation: none; }
+}
