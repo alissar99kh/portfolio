@@ -96,7 +96,9 @@ export default function CodeSection() {
           <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: .8, delay: .1 }}
             className="flex flex-col overflow-hidden rounded-[18px] border border-[#4a2a52] bg-plum-deep shadow-[0_30px_60px_-30px_#000]">
             {bar('$ node alissar.mjs', <em className="flex items-center gap-2 not-italic text-mint"><b className="ping h-2 w-2 rounded-full bg-mint" />running</em>)}
-            <div ref={termRef} role="log" aria-label="Program output" className="h-0 min-h-[300px] flex-1 overflow-y-auto whitespace-pre-wrap px-[18px] py-3.5 font-mono text-[13.5px] leading-[1.62]">
+            {/* the output scrolls inside a box taken out of the layout, so new lines never resize the cards */}
+            <div className="relative min-h-[300px] flex-1">
+            <div ref={termRef} role="log" aria-label="Program output" className="absolute inset-0 overflow-y-auto whitespace-pre-wrap px-[18px] py-3.5 font-mono text-[13.5px] leading-[1.62]">
               <AnimatePresence initial={false}>
                 {out.map(o => (
                   <motion.div key={o.id} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .25 }} className="min-h-[1.62em]">
@@ -108,6 +110,7 @@ export default function CodeSection() {
                 ))}
               </AnimatePresence>
               {out.at(-1)?.kind === 'next' && <div><span className="text-[#9b7ea3]">$ </span><span className="cursor" /></div>}
+            </div>
             </div>
           </motion.div>
         </div>
