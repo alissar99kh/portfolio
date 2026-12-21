@@ -25,7 +25,7 @@ function highlight(line: string): ReactNode[] {
 type Out = { id: number; kind: 'issue' | 'ok' | 'boom' | 'next' | 'gap'; text: string };
 
 // Which source line is "running" at each moment (0-based).
-const L = { emitter: 3, issues: 15, loop: 16, emit: 17, on: 6, logIssue: 7, forStep: 8, think: 9, logStep: 10, solved: 12, once: 18, boom: 19, next: 21 };
+const L = { emitter: 3, issues: 15, loop: 21, emit: 22, on: 6, logIssue: 7, forStep: 8, think: 9, logStep: 10, solved: 12, once: 23, boom: 24, next: 26 };
 
 export default function CodeSection() {
   const lines = program.split('\n');
