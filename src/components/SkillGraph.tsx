@@ -20,7 +20,7 @@ function layout(W: number) {
   hubs.forEach((h, i) => {
     const a = ((wide ? i * 60 : i * 60 - 90) * Math.PI) / 180;
     const hw = wide ? 204 : 132;
-    const hi = nodes.push({ key: h.id, kind: 'hub', label: h.title, hub: h, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, w: hw, h: wide ? 70 : 44, ph: i * 1.3, delay: 0.1 + i * 0.08 }) - 1;
+    const hi = nodes.push({ key: h.id, kind: 'hub', label: h.title, hub: h, x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, w: hw, h: wide ? 78 : 44, ph: i * 1.3, delay: 0.1 + i * 0.08 }) - 1;
     edges.push({ a: 0, b: hi, pulse: i % 2 ? 'teal' : 'rose', speed: 1900, off: Math.random() });
     if (!wide) return;
     h.leaves.forEach((t, j) => {
@@ -86,6 +86,8 @@ export default function SkillGraph() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) grow.current = 1;
     const pos: [number, number][] = g.nodes.map(n => [n.x, n.y]);
+    // real rendered heights, so boxes that wrap to two lines stay centred on their point
+    const hs = g.nodes.map((n, i) => nodeEls.current[i]?.offsetHeight || n.h);
     let raf = 0;
     const frame = (t: number) => {
       const cx = g.nodes[0].x, cy = g.nodes[0].y;
@@ -97,7 +99,7 @@ export default function SkillGraph() {
         const x = cx + (n.x + bx + ox - cx) * p, y = cy + (n.y + by + oy - cy) * p;
         pos[i] = [x, y];
         const el = nodeEls.current[i];
-        if (el) { el.style.transform = `translate(${x - n.w / 2}px,${y - n.h / 2}px) scale(${0.4 + 0.6 * p})`; el.style.opacity = String(i === 0 ? 1 : p); }
+        if (el) { el.style.transform = `translate(${x - n.w / 2}px,${y - hs[i] / 2}px) scale(${0.4 + 0.6 * p})`; el.style.opacity = String(i === 0 ? 1 : p); }
       });
       g.edges.forEach((e, i) => {
         const l = lineEls.current[i]; if (!l) return;
@@ -140,10 +142,10 @@ export default function SkillGraph() {
               );
               if (n.kind === 'hub') return (
                 <button key={n.key} ref={ref} type="button" onClick={() => setSel(n.hub!.id)} aria-pressed={sel === n.hub!.id}
-                  style={{ width: n.w, height: n.h, ['--c' as string]: n.hub!.color }}
-                  className={`${base} rounded-[18px] border-2 bg-white px-3 py-2 text-left shadow-[0_14px_30px_-18px_rgb(80_20_60/.5)] transition-colors ${sel === n.hub!.id ? 'border-[var(--c)]' : 'border-line hover:border-rose-soft'}`}>
+                  style={{ width: n.w, minHeight: n.h, ['--c' as string]: n.hub!.color }}
+                  className={`${base} rounded-[18px] border-2 bg-white px-3.5 pb-3 pt-2.5 text-left shadow-[0_14px_30px_-18px_rgb(80_20_60/.5)] transition-colors ${sel === n.hub!.id ? 'border-[var(--c)]' : 'border-line hover:border-rose-soft'}`}>
                   <b className="flex items-center gap-2 text-base"><span className="h-2.5 w-2.5 rounded-full bg-[var(--c)]" />{n.label}</b>
-                  {g.wide && <small className="mt-0.5 block text-[13px] leading-snug text-mute">{n.hub!.example}</small>}
+                  {g.wide && <small className="mt-1 block text-[13px] leading-[1.4] text-mute">{n.hub!.example}</small>}
                 </button>
               );
               return (
