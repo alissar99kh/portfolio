@@ -18,13 +18,13 @@ function measure(tree: HTMLDivElement): Geo {
   for (let y = top; y <= bot; y += 8) { L.push(`${(sx(y) - wd(y)).toFixed(1)},${y}`); R.unshift(`${(sx(y) + wd(y)).toFixed(1)},${y}`); }
   const trunk = `M${L.join(' L')} L${R.join(' L')} Z`;
 
-  const bx = sx(bot), w0 = wd(bot), k = narrow ? 0.45 : 1;
-  const roots = ([[1, 130, 8], [-1, 120, 10], [1, 70, 20], [-1, 64, 18]] as const)
-    .filter(([d]) => !(narrow && d < 0))
-    .map(([d, len0, drop0]) => {
-      const len = len0 * k, drop = drop0 * (narrow ? 0.7 : 1);
-      return `M${bx + d * w0 * 0.1} ${bot - 30} Q${bx + d * len * 0.35} ${bot - 2} ${bx + d * len} ${bot + drop} Q${bx + d * len * 0.3} ${bot + drop * 0.75} ${bx + d * w0 * 0.9} ${bot + 4} Z`;
-    });
+  const bx = sx(bot), w0 = wd(bot);
+  // on phones the trunk sits 30px from the edge, so the roots are a smaller, symmetric flare that fits on both sides
+  const rootSet: (readonly [number, number, number])[] = narrow
+    ? [[1, 30, 7], [-1, 28, 7], [1, 20, 13], [-1, 19, 12]]
+    : [[1, 130, 8], [-1, 120, 10], [1, 70, 20], [-1, 64, 18]];
+  const roots = rootSet.map(([d, len, drop]) =>
+    `M${bx + d * w0 * 0.1} ${bot - (narrow ? 18 : 30)} Q${bx + d * len * 0.35} ${bot - 2} ${bx + d * len} ${bot + drop} Q${bx + d * len * 0.3} ${bot + drop * 0.75} ${bx + d * w0 * 0.9} ${bot + 4} Z`);
 
   const crown = { leaves: [] as Geo['crown']['leaves'], buds: [] as Geo['crown']['buds'] };
   const n = narrow ? 5 : 9;
@@ -43,7 +43,7 @@ function measure(tree: HTMLDivElement): Geo {
     const leaves = narrow ? [] : [0.3, 0.55, 0.8].map((t, j) => { const [x, y] = P(t); return { x, y, a: (right ? 0 : 180) + (j % 2 ? 1 : -1) * 50 * dir, light: (i + j) % 2 === 1 }; });
     return { d: `M${s0} ${oy} C${s0 + dx * 0.45} ${oy}, ${s0 + dx * 0.55} ${ey}, ${ex} ${ey}`, ox, oy, ex, ey, leaves, tag: s.tag, now: !!s.now, pw };
   });
-  return { W, H, narrow, trunk, roots, ground: { cx: bx + (narrow ? 30 : 0), cy: bot + 14, rx: 170 * k, ry: 11 * k + 3 }, crown, branches };
+  return { W, H, narrow, trunk, roots, ground: narrow ? { cx: bx, cy: bot + 9, rx: 30, ry: 5 } : { cx: bx, cy: bot + 14, rx: 170, ry: 14 }, crown, branches };
 }
 
 export default function CareerTree() {
@@ -71,7 +71,7 @@ export default function CareerTree() {
   return (
     <section id="journey" className="px-[max(5vw,16px)] py-[clamp(48px,7vw,104px)]">
       <div className="mx-auto max-w-[1240px]"><SectionHead center title="My path, branch by branch" lead="Roots at university, newest growth at the top." /></div>
-      <div ref={tree} className="relative mx-auto grid max-w-[1120px] grid-cols-[84px_minmax(0,1fr)] pb-[90px] pt-14 md:grid-cols-[minmax(0,1fr)_220px_minmax(0,1fr)] md:pb-[110px] md:pt-[70px]">
+      <div ref={tree} className="relative mx-auto grid max-w-[1120px] grid-cols-[84px_minmax(0,1fr)] pb-[70px] pt-14 md:grid-cols-[minmax(0,1fr)_220px_minmax(0,1fr)] md:pb-[110px] md:pt-[70px]">
         {geo && (
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
             <defs>
